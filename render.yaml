@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: raj-owner-os-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: OWNER_MASTER_KEY
+        sync: false
+      - key: OWNER_MONGO_URI
+        sync: false
+      - key: OWNER_DB_NAME
+        value: raj_owner_os
+      - key: RWA_TRANSPORT_AES_KEY
+        value: RWA_E2E_AES256_TUNNEL_2026_KEY_22
